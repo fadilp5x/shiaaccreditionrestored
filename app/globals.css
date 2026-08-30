@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-green: #0E3D2D;
+  --color-navy: #0B1B26;
+  --color-gold: #C9852E;
+  --color-paper: #FAF8F2;
+  --color-beige: #EDE6D6;
+  --color-charcoal: #1B1B1B;
+  --color-hairline: #D8D3C8;
+  --color-limelight-red: #A8282C;
+  --color-limelight-cream: #F7EFE4;
+  --color-limelight-ink: #1A1A1A;
+
+  --font-serif: var(--font-fraunces), serif;
+  --font-sans: var(--font-inter), sans-serif;
+}
+
+@layer utilities {
+  .slide-limelight {
+    --color-paper: var(--color-limelight-cream);
+    --color-charcoal: var(--color-limelight-ink);
+    --color-gold: var(--color-limelight-red);
+  }
+
+  .framed-image {
+    position: relative;
+    padding: 0.25rem;
+    border: 1px solid var(--color-hairline);
+  }
+
+  .slide-dark .framed-image {
+    border-color: var(--color-gold);
+  }
+
+  /* Islamic corner motif purely via CSS shapes or SVG mask */
+  .framed-image::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-gold);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+
+  .framed-image:not(.slide-dark .framed-image)::before {
+    background-color: var(--color-hairline);
+  }
+
+  .text-shadow-sm {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+}
+
+html, body {
+  overflow: hidden; /* No scrolling anywhere */
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-navy);
+  color: var(--color-paper);
+}
+
+/* Hide scrollbars for IG embeds if they force it */
+::-webkit-scrollbar {
+  display: none;
+}
